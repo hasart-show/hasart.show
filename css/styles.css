@@ -395,6 +395,14 @@ main {
     margin-top: 3.5rem;
   }
 
+  .featured-meta .venue-divider {
+    display: none;
+  }
+
+  .featured-meta .venue-link {
+    flex-basis: 100%;
+  }
+
   .countdown {
     display: grid;
     grid-template-columns: repeat(4, auto);
