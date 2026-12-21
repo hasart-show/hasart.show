@@ -194,8 +194,12 @@ main {
 .featured-heading {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1.25rem;
+  align-items: center;
+  gap: 0.75rem 2.5rem;
+}
+
+.featured-heading .open-call {
+  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
 }
 
 .featured-title {
