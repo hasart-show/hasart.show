@@ -1,69 +1,91 @@
 (function () {
   'use strict';
 
-  // Countdown
-  var countdown = document.getElementById('countdown');
-  if (countdown) {
-    var target = new Date(countdown.getAttribute('data-target')).getTime();
-    var status = document.getElementById('countdown-status');
-    var fields = {};
-    ['days', 'hours', 'minutes', 'seconds'].forEach(function (unit) {
-      fields[unit] = countdown.querySelector('[data-unit="' + unit + '"]');
-    });
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    var pad = function (n) { return n < 10 ? '0' + n : String(n); };
-    var timer;
+  // Hero slideshow: crossfade to the next photo every 4 seconds.
+  var slides = document.querySelectorAll('#slides .slide');
+  if (slides.length > 1) {
+    var current = 0;
+    var timer = null;
 
-    var tick = function () {
-      var diff = target - Date.now();
-      if (isNaN(diff) || diff <= 0) {
-        fields.days.textContent = fields.hours.textContent = fields.minutes.textContent = fields.seconds.textContent = '00';
-        if (status) status.textContent = isNaN(diff) ? 'Date coming soon' : "It's showtime";
-        clearInterval(timer);
-        return;
-      }
-      var s = Math.floor(diff / 1000);
-      fields.days.textContent = Math.floor(s / 86400);
-      fields.hours.textContent = pad(Math.floor((s % 86400) / 3600));
-      fields.minutes.textContent = pad(Math.floor((s % 3600) / 60));
-      fields.seconds.textContent = pad(s % 60);
+    var next = function () {
+      var upcoming = slides[(current + 1) % slides.length];
+      // Lazy images further down the stack may not be loaded yet; nudge them.
+      upcoming.loading = 'eager';
+      slides[current].classList.remove('is-active');
+      current = (current + 1) % slides.length;
+      upcoming.classList.add('is-active');
     };
 
-    tick();
-    timer = setInterval(tick, 1000);
+    var start = function () {
+      if (timer || reduceMotion.matches || document.hidden) return;
+      timer = setInterval(next, 4000);
+    };
+    var stop = function () {
+      clearInterval(timer);
+      timer = null;
+    };
+
+    // Start loading the second slide once the first is in.
+    window.addEventListener('load', function () { slides[1].loading = 'eager'; });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
+    });
+    reduceMotion.addEventListener('change', function () {
+      if (reduceMotion.matches) stop(); else start();
+    });
+    start();
+  }
+
+  // Reels marquee: duplicate the set so translateX(-50%) loops seamlessly,
+  // and keep the scroll speed constant (px/s) whatever the card size.
+  var track = document.querySelector('.reels-track');
+  var set = track && track.querySelector('.reels-set');
+  if (set) {
+    var PX_PER_SECOND = 70;
+
+    var clone = set.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('img').forEach(function (img) { img.alt = ''; });
+    // Only the original video plays; the copy shows its poster frame.
+    clone.querySelectorAll('video').forEach(function (video) {
+      var img = document.createElement('img');
+      img.src = video.getAttribute('poster');
+      img.alt = '';
+      img.width = video.width;
+      img.height = video.height;
+      img.loading = 'lazy';
+      video.replaceWith(img);
+    });
+    track.appendChild(clone);
+
+    var setSpeed = function () {
+      var width = set.getBoundingClientRect().width;
+      if (width) track.style.animationDuration = (width / PX_PER_SECOND) + 's';
+    };
+    setSpeed();
+    window.addEventListener('resize', setSpeed);
+    // Image widths settle as they load (height is fixed, width follows aspect-ratio).
+    window.addEventListener('load', setSpeed);
+
+    // Play the story video only while the strip is on screen and motion is allowed.
+    var video = set.querySelector('video');
+    if (video && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !reduceMotion.matches) {
+            var p = video.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            video.pause();
+          }
+        });
+      }).observe(video);
+    }
   }
 
   // Footer year
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
-
-  // Gallery lightbox
-  var lightbox = document.getElementById('lightbox');
-  if (lightbox && typeof lightbox.showModal === 'function') {
-    var lbImg = lightbox.querySelector('img');
-
-    document.querySelectorAll('.gallery-item img').forEach(function (img) {
-      img.tabIndex = 0;
-      img.setAttribute('role', 'button');
-      var open = function () {
-        var srcset = img.getAttribute('srcset');
-        // Use the largest source in the lightbox
-        var largest = srcset ? srcset.split(',').pop().trim().split(/\s+/)[0] : img.currentSrc || img.src;
-        lbImg.src = largest;
-        lbImg.alt = img.alt;
-        lightbox.showModal();
-      };
-      img.addEventListener('click', open);
-      img.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          open();
-        }
-      });
-    });
-
-    lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox || e.target.classList.contains('lightbox-close')) lightbox.close();
-    });
-  }
 })();
