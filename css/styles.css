@@ -252,11 +252,6 @@ p {
   animation: reels-scroll 120s linear infinite;
 }
 
-.reels:hover .reels-track,
-.reels:focus-within .reels-track {
-  animation-play-state: paused;
-}
-
 .reels-set {
   display: flex;
   margin: 0;

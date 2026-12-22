@@ -3,7 +3,7 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Hero slideshow: crossfade to the next photo every 4 seconds.
+  // Hero slideshow: crossfade to the next photo every 3 seconds.
   var slides = document.querySelectorAll('#slides .slide');
   if (slides.length > 1) {
     var current = 0;
@@ -20,7 +20,7 @@
 
     var start = function () {
       if (timer || reduceMotion.matches || document.hidden) return;
-      timer = setInterval(next, 4000);
+      timer = setInterval(next, 3000);
     };
     var stop = function () {
       clearInterval(timer);
@@ -44,6 +44,14 @@
   var set = track && track.querySelector('.reels-set');
   if (set) {
     var PX_PER_SECOND = 70;
+
+    // Shuffle the cards (Fisher–Yates) so each visit starts somewhere new.
+    var cards = Array.prototype.slice.call(set.children);
+    for (var i = cards.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = cards[i]; cards[i] = cards[j]; cards[j] = tmp;
+    }
+    cards.forEach(function (card) { set.appendChild(card); });
 
     var clone = set.cloneNode(true);
     clone.setAttribute('aria-hidden', 'true');
