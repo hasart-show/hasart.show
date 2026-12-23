@@ -3,6 +3,18 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Fixed header + next-show bar: publish its height (it wraps on small screens)
+  // so the hero text and #next anchor clear it.
+  var top = document.querySelector('.site-top');
+  if (top) {
+    var setTopHeight = function () {
+      document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px');
+    };
+    setTopHeight();
+    if ('ResizeObserver' in window) new ResizeObserver(setTopHeight).observe(top);
+    else window.addEventListener('resize', setTopHeight);
+  }
+
   // Hero slideshow: crossfade to the next photo every 3 seconds.
   var slides = document.querySelectorAll('#slides .slide');
   if (slides.length > 1) {

@@ -15,7 +15,7 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Italiana&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N5K7W337"></script>
   <script>
@@ -25,6 +25,8 @@
   </script>
 </head>
 <body>
+  <!-- Fixed top layer: header + next-show bar float over the hero and stay on screen while scrolling -->
+  <div class="site-top">
   <header class="site-header">
     <a class="site-name" href="/" aria-label="has:ART home">has:ART</a>
     <nav class="site-nav" aria-label="Main">
@@ -33,24 +35,29 @@
     </nav>
   </header>
 
-  <main>
-    <!-- Hero slideshow: js/main.js crossfades .slide.is-active every 3s -->
-    <section class="hero" aria-label="Photos from past has:ART shows">
-      <div class="slides" id="slides">
-        <img class="slide is-active" src="images/hero/hero-01-1200.jpg" srcset="images/hero/hero-01-1200.jpg 1200w, images/hero/hero-01-2400.jpg 2400w" sizes="(max-width: 900px) 100vw, 90vw" width="2400" height="1400" fetchpriority="high" alt="A crowd gathered in a gallery space at a has:ART show">
-        <img class="slide" src="images/hero/hero-02-1200.jpg" srcset="images/hero/hero-02-1200.jpg 1200w, images/hero/hero-02-2400.jpg 2400w" sizes="(max-width: 900px) 100vw, 90vw" width="2400" height="1339" loading="lazy" alt="Visitors looking at artwork at a has:ART show">
-        <img class="slide" src="images/hero/hero-03-1200.jpg" srcset="images/hero/hero-03-1200.jpg 1200w, images/hero/hero-03-2400.jpg 2400w" sizes="(max-width: 900px) 100vw, 90vw" width="2400" height="1800" loading="lazy" alt="A moment from a has:ART show">
-        <img class="slide" src="images/hero/hero-04-1200.jpg" srcset="images/hero/hero-04-1200.jpg 1200w, images/hero/hero-04-2400.jpg 2400w" sizes="(max-width: 900px) 100vw, 90vw" width="2400" height="1300" loading="lazy" alt="Artists and guests mingling at a has:ART show">
-        <img class="slide" src="images/hero/hero-05-1200.jpg" srcset="images/hero/hero-05-1200.jpg 1200w, images/hero/hero-05-2400.jpg 2400w" sizes="(max-width: 900px) 100vw, 90vw" width="2400" height="1505" loading="lazy" alt="Work on display at a has:ART show">
-      </div>
-    </section>
+  <!-- Next-show bar: update its text and links together with the #next section -->
+  <aside class="next-bar" aria-label="Next show">
+    <a href="#next">Next show: <strong>Tangibility</strong><span class="next-bar-sep"> · </span><span class="nowrap next-bar-date">Sat, Jan 30, 12–6 PM</span></a>
+    <a class="next-bar-cta" href="https://forms.gle/dUrtcHmEQMgiJAtJ8" target="_blank" rel="noopener">Open call: submit by Jan 2 →</a>
+  </aside>
+  </div>
 
-    <!-- Mission -->
-    <section class="mission" aria-label="Mission">
-      <p class="wordmark" aria-hidden="true">has:ART</p>
-      <div class="mission-text">
-        <p><span class="visually-hidden">has:ART </span>wants you to remember that art has a variety of mediums and platforms: food, dance, oil, clay, etc.</p>
-        <p>we find that the existing art scene in the bay area has a variety of siloed niches for each type of creative and so we want to foster a place which brings everyone together no matter what their practice is.</p>
+  <main>
+    <!-- Hero: full-screen, behind .site-top; each slide's inline object-position keeps faces in frame when cropped; js/main.js crossfades .slide.is-active every 3s; the mission sits over the photos -->
+    <section class="hero" aria-label="About has:ART">
+      <div class="slides" id="slides">
+        <img class="slide is-active" src="images/hero/hero-01-1200.jpg" srcset="images/hero/hero-01-1200.jpg 1200w, images/hero/hero-01-2400.jpg 2400w" sizes="100vw" width="2400" height="1400" fetchpriority="high" alt="A crowd gathered in a gallery space at a has:ART show">
+        <img style="object-position: 60% 25%" class="slide" src="images/hero/hero-02-1200.jpg" srcset="images/hero/hero-02-1200.jpg 1200w, images/hero/hero-02-2400.jpg 2400w" sizes="100vw" width="2400" height="1339" loading="lazy" alt="Visitors looking at artwork at a has:ART show">
+        <img style="object-position: 77% 25%" class="slide" src="images/hero/hero-03-1200.jpg" srcset="images/hero/hero-03-1200.jpg 1200w, images/hero/hero-03-2400.jpg 2400w" sizes="100vw" width="2400" height="1800" loading="lazy" alt="A moment from a has:ART show">
+        <img style="object-position: 48% 30%" class="slide" src="images/hero/hero-04-1200.jpg" srcset="images/hero/hero-04-1200.jpg 1200w, images/hero/hero-04-2400.jpg 2400w" sizes="100vw" width="2400" height="1300" loading="lazy" alt="Artists and guests mingling at a has:ART show">
+        <img style="object-position: 42% 20%" class="slide" src="images/hero/hero-05-1200.jpg" srcset="images/hero/hero-05-1200.jpg 1200w, images/hero/hero-05-2400.jpg 2400w" sizes="100vw" width="2400" height="1505" loading="lazy" alt="Work on display at a has:ART show">
+        <div class="hero-mission">
+          <p class="wordmark" aria-hidden="true">has:ART</p>
+          <div class="mission-text">
+            <p><span class="visually-hidden">has:ART </span>wants you to remember that art comes in every medium, from food to dance, oil to clay, and code to sound.</p>
+            <p>The Bay Area art scene is fragmented, with each medium siloed in its own community. We're building a place that brings everyone together regardless of their practice.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -61,36 +68,36 @@
         To swap in the next show, change in this section:
           - heading text (#next-title)
           - poster images in images/event/ (src, srcset, alt)
-          - date line + venue Google Maps link
+          - date line, venue name + street address
           - Add to calendar: text, dates (UTC, YYYYMMDDTHHMMSSZ/…), location
-          - description + open call link
-          - map iframe ?q= query and title
+          - description, open call deadline + link
+          - the .next-bar at the top of the page
       -->
       <section id="next" class="event" aria-labelledby="next-title">
-        <h2 id="next-title" class="event-title">Upcoming event: <span class="nowrap">Tangibility</span></h2>
+        <p class="eyebrow event-eyebrow">Upcoming event</p>
 
         <div class="event-split">
           <img class="event-poster" src="images/event/tangibility-poster-600.jpg" srcset="images/event/tangibility-poster-600.jpg 600w, images/event/tangibility-poster-1200.jpg 1200w" sizes="(max-width: 900px) min(420px, 100vw), 32vw" width="1122" height="1402" loading="lazy" alt="Tangibility poster: has:ART — glass, model, pens, food, music">
 
           <div class="event-info">
-            <p class="event-when">
-              <span>Sat, January 30</span>
-              <span>12 – 6 PM</span>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=Jettison%20Creative%2C%2047%20Jeff%20Adachi%20Way%2C%20San%20Francisco%2C%20CA%2094103" target="_blank" rel="noopener">Jettison Creative SF</a>
+            <h2 id="next-title" class="event-title">Tangibility</h2>
+            <p class="event-when"><span class="nowrap">Sat, January 30</span> · <span class="nowrap">12 – 6 PM</span></p>
+            <p class="event-where">
+              Jettison Creative SF, <span class="nowrap">47 Jeff Adachi Way</span>
             </p>
-            <p><a class="event-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=has%3AART%20%E2%80%94%20Tangibility&amp;dates=20270130T200000Z/20270131T020000Z&amp;ctz=America%2FLos_Angeles&amp;location=Jettison%20Creative%20SF%2C%2047%20Jeff%20Adachi%20Way%2C%20San%20Francisco%2C%20CA%2094103" target="_blank" rel="noopener">Add to calendar</a></p>
-            <p>With the amount of tech in our lives today, it's refreshing to go out and look at something tangible. With this exhibit we're interested in exploring what different artists see as &ldquo;tangible&rdquo; art forms.</p>
-            <p><a class="event-link" href="https://forms.gle/dUrtcHmEQMgiJAtJ8" target="_blank" rel="noopener">Open Call! Submit your art now! Due January 1st</a></p>
+            <p>So much of life happens on a screen. For <em>Tangibility</em>, we ask artists through a range of mediums to show us what &ldquo;tangible&rdquo; means to them.</p>
+            <p class="event-cal"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=has%3AART%20%E2%80%94%20Tangibility&amp;dates=20270130T200000Z/20270131T020000Z&amp;ctz=America%2FLos_Angeles&amp;location=Jettison%20Creative%20SF%2C%2047%20Jeff%20Adachi%20Way%2C%20San%20Francisco%2C%20CA%2094103" target="_blank" rel="noopener">Add to calendar</a></p>
+            <div class="open-call">
+              <p>Open call ongoing to January 2nd 11:59 PM</p>
+              <a class="button" href="https://forms.gle/dUrtcHmEQMgiJAtJ8" target="_blank" rel="noopener">Submit your work →</a>
+            </div>
           </div>
-        </div>
-
-        <div class="event-map">
-          <iframe src="https://maps.google.com/maps?q=Jettison+Creative,+47+Jeff+Adachi+Way,+San+Francisco,+CA+94103&amp;z=16&amp;output=embed" title="Map: Jettison Creative, 47 Jeff Adachi Way, San Francisco" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </section>
 
       <!-- Instagram stories: the set is repeated once (aria-hidden) so the CSS marquee loops seamlessly -->
-      <section class="reels" aria-label="Instagram stories from past shows">
+      <section class="reels" aria-labelledby="reels-title">
+        <h2 id="reels-title" class="reels-title">Hype from the past shows!</h2>
         <div class="reels-track">
           <ul class="reels-set">
             <li><img src="images/reels/reel-01-480.jpg" srcset="images/reels/reel-01-480.jpg 480w, images/reels/reel-01-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: a stained-glass style piece with its artist label"></li>
@@ -120,6 +127,9 @@
       <h2 id="newsletter-title">Stay in the loop</h2>
     </section>
     -->
+    <section class="follow" aria-label="Follow us">
+      <p>Follow <a href="https://instagram.com/hasart.show" target="_blank" rel="noopener">@hasart.show</a> on Instagram for future shows!</p>
+    </section>
   </main>
 
   <footer class="site-footer">
