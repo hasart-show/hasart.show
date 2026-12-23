@@ -206,7 +206,9 @@ p {
 
 .wordmark {
   flex: 0 0 auto;
+  margin: 0;
   font-family: var(--display);
+  font-weight: 400;
   font-size: clamp(72px, 9vw, 180px);
   line-height: 1.1;
   letter-spacing: -0.09em;

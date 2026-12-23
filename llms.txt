@@ -1,0 +1,30 @@
+# has:ART
+
+> has:ART is a San Francisco Bay Area art collective hosting multidisciplinary art showcases that bring together artists across mediums — from food and dance to oil, clay, code, sound, and hardware — under one roof.
+
+## About
+
+- Name: has:ART (also referenced as hasArt or hasart.show)
+- Location: San Francisco Bay Area, California
+- Mission: Counter the fragmentation of the Bay Area art scene by bringing artists of every medium together in shared community showcases.
+- Admission: Paid or free depending on the event; admission details are announced per show.
+
+## Upcoming Event: Tangibility
+
+- Event: has:ART — Tangibility
+- Theme: So much of life happens on a screen. Artists across mediums explore what "tangible" means to them.
+- Date: Saturday, January 30, 2027
+- Time: 12:00 PM – 6:00 PM PT (2027-01-30T12:00:00-08:00 to 2027-01-30T18:00:00-08:00)
+- Venue: Jettison Creative SF, 47 Jeff Adachi Way, San Francisco, CA 94103
+- Directions: https://www.google.com/maps/search/?api=1&query=Jettison%20Creative%2C%2047%20Jeff%20Adachi%20Way%2C%20San%20Francisco%2C%20CA%2094103
+
+## Artist Open Call
+
+- Status: Open for Tangibility
+- Deadline: January 2, 2027 at 11:59 PM PT (2027-01-02T23:59:00-08:00)
+- Submission form: https://forms.gle/dUrtcHmEQMgiJAtJ8
+
+## Links
+
+- Website: https://hasart.show/
+- Instagram: https://instagram.com/hasart.show
