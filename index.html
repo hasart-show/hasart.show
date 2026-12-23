@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>has:Art — art showcases for local artists</title>
-  <meta name="description" content="has:Art hosts community-focused art showcases featuring local artists. Next up: January 30, 2027 at 12:00 PM Pacific.">
-  <meta name="theme-color" content="#f6f4ff">
-  <meta property="og:title" content="has:Art">
-  <meta property="og:description" content="Next showcase: Saturday, January 30, 2027 · 12:00 PM Pacific">
+  <title>has:ART — art for every medium in the SF Bay Area</title>
+  <meta name="description" content="has:ART brings the Bay Area's creative scene together under one roof. Next up: Tangibility, Saturday January 30, 2027, 12–6 PM at Jettison Creative SF.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="has:ART">
+  <meta property="og:description" content="Next show: Tangibility · Sat, January 30, 2027 · 12–6 PM · Jettison Creative SF">
   <meta property="og:url" content="https://hasart.show/">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://hasart.show/images/hero/hero-01-1200.jpg">
   <link rel="canonical" href="https://hasart.show/">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N5K7W337"></script>
   <script>
@@ -24,135 +25,120 @@
   </script>
 </head>
 <body>
-  <div class="bg-glow" aria-hidden="true"></div>
-
+  <!-- Fixed top layer: header + next-show bar float over the hero and stay on screen while scrolling -->
+  <div class="site-top">
   <header class="site-header">
-    <a class="logo" href="#top" aria-label="has:Art home">has<span class="logo-colon">:</span>Art</a>
+    <a class="site-name" href="/" aria-label="has:ART home">has:ART</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="#next">Next show</a>
-      <a href="#about">About</a>
-      <a href="#past-events">Past</a>
-      <a href="#contact">Contact</a>
-      <a class="open-call" href="https://forms.gle/QFjrvvb1Q85zZFEa7" target="_blank" rel="noopener">
-        Open Call
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M15 3h6v6m0-6-9 9M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-        </svg>
-      </a>
+      <a href="/" aria-current="page">Home</a>
+      <a href="https://instagram.com/hasart.show" target="_blank" rel="noopener">Instagram</a>
     </nav>
   </header>
 
-  <main id="top">
-    <!-- Intro -->
-    <section class="intro">
-      <h1>Art for the community.</h1>
-      <p class="lede">has:Art hosts art showcases featuring local artists in the SF Bay Area.</p>
-    </section>
+  <!-- Next-show bar: update its text and links together with the #next section -->
+  <aside class="next-bar" aria-label="Next show">
+    <a href="#next">Next show: <strong>Tangibility</strong><span class="next-bar-sep"> · </span><span class="nowrap next-bar-date">Sat, Jan 30, 12–6 PM</span></a>
+    <a class="next-bar-cta" href="https://forms.gle/dUrtcHmEQMgiJAtJ8" target="_blank" rel="noopener">Open call: submit by Jan 2 →</a>
+  </aside>
+  </div>
 
-    <!-- Featured: next event -->
-    <section id="next" class="featured" aria-labelledby="next-title">
-      <p class="eyebrow">Next event</p>
-      <div class="featured-heading">
-        <h2 id="next-title" class="featured-title">Winter Showcase</h2>
-        <a class="open-call link-arrow" href="https://forms.gle/QFjrvvb1Q85zZFEa7" target="_blank" rel="noopener">
-          Open Call
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M15 3h6v6m0-6-9 9M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-          </svg>
-        </a>
-      </div>
-      <p class="featured-meta">
-        <span>Sat, January 30, 2027</span>
-        <span class="dot" aria-hidden="true">·</span>
-        <span>12:00 PM</span>
-        <span class="dot venue-divider" aria-hidden="true">·</span>
-        <a class="venue-link" href="https://www.google.com/maps/search/?api=1&amp;query=Jettison%20Creative%2C%2047%20Jeff%20Adachi%20Way%2C%20San%20Francisco%2C%20CA%2094103" target="_blank" rel="noopener">Jettison Creative SF</a>
-      </p>
-
-      <!-- Countdown target is set by data-target (ISO 8601). Add an offset, e.g. -05:00, to pin a time zone. -->
-      <p class="countdown-status" id="countdown-status">Starts in</p>
-      <div class="countdown" id="countdown" data-target="2027-01-30T12:00:00-08:00" role="timer" aria-live="off">
-        <div class="unit"><span class="num" data-unit="days">--</span><span class="lbl">days</span></div>
-        <div class="unit"><span class="num" data-unit="hours">--</span><span class="lbl">hrs</span></div>
-        <div class="unit"><span class="num" data-unit="minutes">--</span><span class="lbl">min</span></div>
-        <div class="unit"><span class="num" data-unit="seconds">--</span><span class="lbl">sec</span></div>
-      </div>
-
-      <p class="actions">
-        <a class="link-arrow" href="#contact">Get updates &rarr;</a>
-        <a class="link-arrow" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=has%3AArt%20Winter%20Showcase&amp;dates=20270130T200000Z/20270131T010000Z&amp;ctz=America%2FLos_Angeles&amp;location=Jettison%20Creative%20SF%2C%2047%20Jeff%20Adachi%20Way%2C%20San%20Francisco%2C%20CA%2094103" target="_blank" rel="noopener">Add to calendar &rarr;</a>
-      </p>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="section" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <div class="prose">
-        <p>hasArt is an art collective based in the San Francisco Bay Area.</p>
-        <p>More coming soon.</p>
-      </div>
-    </section>
-
-    <!-- Past events -->
-    <section id="past-events" class="section" aria-labelledby="past-title">
-      <h2 id="past-title">Past events</h2>
-
-      <!--
-        Gallery template
-        ----------------
-        Copy an <article class="past-event"> block for each event, newest first.
-        For each photo, export two widths (e.g. 640px and 1280px) into images/gallery/
-        and list both in srcset, smallest first. The browser picks the right size using
-        `sizes`, which matches the grid: 1 column on phones, 2 on tablets, 3 on desktop.
-
-        <figure class="gallery-item">
-          <img src="images/gallery/EVENT-PHOTO-640.jpg"
-               srcset="images/gallery/EVENT-PHOTO-640.jpg 640w,
-                       images/gallery/EVENT-PHOTO-1280.jpg 1280w"
-               sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px"
-               width="640" height="480" loading="lazy" alt="Short description of the photo">
-        </figure>
-      -->
-
-      <article class="past-event">
-        <header class="past-event-header">
-          <h3>Fall Showcase</h3>
-          <p>October 2026</p>
-        </header>
-        <p class="past-event-desc">Our first show.</p>
-        <div class="gallery">
-          <figure class="gallery-item"><img src="images/gallery/placeholder-640.svg" srcset="images/gallery/placeholder-640.svg 640w, images/gallery/placeholder-1280.svg 1280w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px" width="640" height="480" loading="lazy" alt="Photo placeholder"></figure>
-          <figure class="gallery-item"><img src="images/gallery/placeholder-640.svg" srcset="images/gallery/placeholder-640.svg 640w, images/gallery/placeholder-1280.svg 1280w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px" width="640" height="480" loading="lazy" alt="Photo placeholder"></figure>
-          <figure class="gallery-item"><img src="images/gallery/placeholder-640.svg" srcset="images/gallery/placeholder-640.svg 640w, images/gallery/placeholder-1280.svg 1280w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px" width="640" height="480" loading="lazy" alt="Photo placeholder"></figure>
-          <figure class="gallery-item"><img src="images/gallery/placeholder-640.svg" srcset="images/gallery/placeholder-640.svg 640w, images/gallery/placeholder-1280.svg 1280w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px" width="640" height="480" loading="lazy" alt="Photo placeholder"></figure>
-          <figure class="gallery-item"><img src="images/gallery/placeholder-640.svg" srcset="images/gallery/placeholder-640.svg 640w, images/gallery/placeholder-1280.svg 1280w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px" width="640" height="480" loading="lazy" alt="Photo placeholder"></figure>
-          <figure class="gallery-item"><img src="images/gallery/placeholder-640.svg" srcset="images/gallery/placeholder-640.svg 640w, images/gallery/placeholder-1280.svg 1280w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px" width="640" height="480" loading="lazy" alt="Photo placeholder"></figure>
+  <main>
+    <!-- Hero: full-screen, behind .site-top; each slide's inline object-position keeps faces in frame when cropped; js/main.js crossfades .slide.is-active every 3s; the mission sits over the photos -->
+    <section class="hero" aria-label="About has:ART">
+      <div class="slides" id="slides">
+        <img class="slide is-active" src="images/hero/hero-01-1200.jpg" srcset="images/hero/hero-01-1200.jpg 1200w, images/hero/hero-01-2400.jpg 2400w" sizes="100vw" width="2400" height="1400" fetchpriority="high" alt="A crowd gathered in a gallery space at a has:ART show">
+        <img style="object-position: 60% 25%" class="slide" src="images/hero/hero-02-1200.jpg" srcset="images/hero/hero-02-1200.jpg 1200w, images/hero/hero-02-2400.jpg 2400w" sizes="100vw" width="2400" height="1339" loading="lazy" alt="Visitors looking at artwork at a has:ART show">
+        <img style="object-position: 77% 25%" class="slide" src="images/hero/hero-03-1200.jpg" srcset="images/hero/hero-03-1200.jpg 1200w, images/hero/hero-03-2400.jpg 2400w" sizes="100vw" width="2400" height="1800" loading="lazy" alt="A moment from a has:ART show">
+        <img style="object-position: 48% 30%" class="slide" src="images/hero/hero-04-1200.jpg" srcset="images/hero/hero-04-1200.jpg 1200w, images/hero/hero-04-2400.jpg 2400w" sizes="100vw" width="2400" height="1300" loading="lazy" alt="Artists and guests mingling at a has:ART show">
+        <img style="object-position: 42% 20%" class="slide" src="images/hero/hero-05-1200.jpg" srcset="images/hero/hero-05-1200.jpg 1200w, images/hero/hero-05-2400.jpg 2400w" sizes="100vw" width="2400" height="1505" loading="lazy" alt="Work on display at a has:ART show">
+        <div class="hero-mission">
+          <p class="wordmark" aria-hidden="true">has:ART</p>
+          <div class="mission-text">
+            <p><span class="visually-hidden">has:ART </span>wants you to remember that art comes in every medium, from food to dance, oil to clay, and code to sound.</p>
+            <p>The Bay Area art scene is fragmented, with each medium siloed in its own community. We're building a place that brings everyone together regardless of their practice.</p>
+          </div>
         </div>
-      </article>
+      </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="section" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <div class="prose">
-        <p>Want to show your work or learn more? Get in touch.</p>
-        <p class="actions">
-          <a class="link-arrow" href="mailto:hello@hasart.show">hello@hasart.show &rarr;</a>
-          <a class="link-arrow" href="https://instagram.com/hasart.show" target="_blank" rel="noopener">Instagram &rarr;</a>
-        </p>
-      </div>
+    <div class="dark-band">
+      <!--
+        Next event
+        ----------
+        To swap in the next show, change in this section:
+          - heading text (#next-title)
+          - poster images in images/event/ (src, srcset, alt)
+          - date line, venue name + street address
+          - Add to calendar: text, dates (UTC, YYYYMMDDTHHMMSSZ/…), location
+          - description, open call deadline + link
+          - the .next-bar at the top of the page
+      -->
+      <section id="next" class="event" aria-labelledby="next-title">
+        <p class="eyebrow event-eyebrow">Upcoming event</p>
+
+        <div class="event-split">
+          <img class="event-poster" src="images/event/tangibility-poster-600.jpg" srcset="images/event/tangibility-poster-600.jpg 600w, images/event/tangibility-poster-1200.jpg 1200w" sizes="(max-width: 900px) min(420px, 100vw), 32vw" width="1122" height="1402" loading="lazy" alt="Tangibility poster: has:ART — glass, model, pens, food, music">
+
+          <div class="event-info">
+            <h2 id="next-title" class="event-title">Tangibility</h2>
+            <p class="event-when"><span class="nowrap">Sat, January 30</span> · <span class="nowrap">12 – 6 PM</span></p>
+            <p class="event-where">
+              Jettison Creative SF, <span class="nowrap">47 Jeff Adachi Way</span>
+            </p>
+            <p>So much of life happens on a screen. For <em>Tangibility</em>, we ask artists through a range of mediums to show us what &ldquo;tangible&rdquo; means to them.</p>
+            <p class="event-cal"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=has%3AART%20%E2%80%94%20Tangibility&amp;dates=20270130T200000Z/20270131T020000Z&amp;ctz=America%2FLos_Angeles&amp;location=Jettison%20Creative%20SF%2C%2047%20Jeff%20Adachi%20Way%2C%20San%20Francisco%2C%20CA%2094103" target="_blank" rel="noopener">Add to calendar</a></p>
+            <div class="open-call">
+              <p>Open call ongoing to January 2nd 11:59 PM</p>
+              <a class="button" href="https://forms.gle/dUrtcHmEQMgiJAtJ8" target="_blank" rel="noopener">Submit your work →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instagram stories: the set is repeated once (aria-hidden) so the CSS marquee loops seamlessly -->
+      <section class="reels" aria-labelledby="reels-title">
+        <h2 id="reels-title" class="reels-title">Hype from the past shows!</h2>
+        <div class="reels-track">
+          <ul class="reels-set">
+            <li><img src="images/reels/reel-01-480.jpg" srcset="images/reels/reel-01-480.jpg 480w, images/reels/reel-01-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: a stained-glass style piece with its artist label"></li>
+            <li><img src="images/reels/reel-02-480.jpg" srcset="images/reels/reel-02-480.jpg 480w, images/reels/reel-02-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: guests filling the gallery"></li>
+            <li><img src="images/reels/reel-03-480.jpg" srcset="images/reels/reel-03-480.jpg 480w, images/reels/reel-03-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: a food table at the show"></li>
+            <li><img src="images/reels/reel-04-480.jpg" srcset="images/reels/reel-04-480.jpg 480w, images/reels/reel-04-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: a projected digital art performance"></li>
+            <li><img src="images/reels/reel-05-480.jpg" srcset="images/reels/reel-05-480.jpg 480w, images/reels/reel-05-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: user testing the barduino drink machine"></li>
+            <li><img src="images/reels/reel-06-480.jpg" srcset="images/reels/reel-06-480.jpg 480w, images/reels/reel-06-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: an artist sharing the has:ART show poster"></li>
+            <li><img src="images/reels/reel-09-480.jpg" srcset="images/reels/reel-09-480.jpg 480w, images/reels/reel-09-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: strawberry matcha cake"></li>
+            <li><img src="images/reels/reel-11-480.jpg" srcset="images/reels/reel-11-480.jpg 480w, images/reels/reel-11-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: a crowded room at the show"></li>
+            <li><img src="images/reels/reel-12-480.jpg" srcset="images/reels/reel-12-480.jpg 480w, images/reels/reel-12-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: close-up of handmade food"></li>
+            <li><img src="images/reels/reel-13-480.jpg" srcset="images/reels/reel-13-480.jpg 480w, images/reels/reel-13-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: a performer in front of a projection"></li>
+            <li><img src="images/reels/reel-14-480.jpg" srcset="images/reels/reel-14-480.jpg 480w, images/reels/reel-14-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: projection art installation"></li>
+            <li><img src="images/reels/reel-15-480.jpg" srcset="images/reels/reel-15-480.jpg 480w, images/reels/reel-15-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: a thank-you collage from the show"></li>
+            <li><img src="images/reels/reel-16-480.jpg" srcset="images/reels/reel-16-480.jpg 480w, images/reels/reel-16-960.jpg 960w" sizes="480px" width="960" height="1706" loading="lazy" alt="Instagram story: a guest showing off a piece of hardware art"></li>
+            <li><video src="images/reels/reel-video.mp4" poster="images/reels/reel-video-poster.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Instagram story video from a has:ART show"></video></li>
+          </ul>
+          <!-- js/main.js clones .reels-set here (aria-hidden, video replaced by its poster) -->
+        </div>
+      </section>
+    </div>
+
+    <!--
+      Newsletter (Kit) — not built yet.
+      Create the Kit form, then paste its plain-HTML embed here and style it to match.
+    <section id="newsletter" class="newsletter" aria-labelledby="newsletter-title">
+      <h2 id="newsletter-title">Stay in the loop</h2>
+    </section>
+    -->
+    <section class="follow" aria-label="Follow us">
+      <p>Follow <a href="https://instagram.com/hasart.show" target="_blank" rel="noopener">@hasart.show</a> on Instagram for future shows!</p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span class="logo logo-small">has<span class="logo-colon">:</span>Art</span>
-    <p>&copy; <span id="year">2026</span> has:Art</p>
+    <dl class="footer-info">
+      <div><dt>Location</dt><dd>SF Bay Area</dd></div>
+      <div><dt>Follow us on</dt><dd><a href="https://instagram.com/hasart.show" target="_blank" rel="noopener">Instagram</a></dd></div>
+    </dl>
+    <p class="copyright">&copy; <span id="year">2026</span> has:ART</p>
   </footer>
-
-  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
-    <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
-    <img alt="">
-  </dialog>
 
   <script src="js/main.js" defer></script>
 </body>
