@@ -89,10 +89,6 @@ body.shows-page {
   color: rgba(255, 255, 255, 0.78);
 }
 
-.shows-page .dark-band {
-  padding: 0;
-}
-
 .artist-num {
   font-size: 12px;
   letter-spacing: 0.14em;
@@ -529,8 +525,8 @@ body.shows-page {
   color: var(--ink-muted);
 }
 
-.next-show-banner {
-  padding: 48px 0;
+.shows-page .next-show-banner {
+  padding: clamp(48px, 5vw, 72px) 0;
 }
 
 .next-show-banner .meta-sub {
