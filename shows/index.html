@@ -87,58 +87,40 @@
   </script>
 </head>
 <body class="shows-page">
-  <header class="site-header">
-    <a class="site-name" href="/" aria-label="has:ART home">has:ART</a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="/">Home</a>
-      <a href="/shows/" aria-current="page">Shows</a>
-      <a href="https://instagram.com/hasart.show" target="_blank" rel="noopener">Instagram</a>
-    </nav>
-  </header>
+  <div class="site-top">
+    <header class="site-header">
+      <a class="site-name" href="/" aria-label="has:ART home">has:ART</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/shows/" aria-current="page">Shows</a>
+        <a href="https://instagram.com/hasart.show" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </header>
+
+    <aside class="next-bar" aria-label="Next show">
+      <a href="/#next">Next show: <strong>Tangibility</strong><span class="next-bar-sep"> · </span><span class="nowrap next-bar-date">Sat, Jan 30, 12–6 PM</span></a>
+      <a class="next-bar-cta" href="https://forms.gle/dUrtcHmEQMgiJAtJ8" target="_blank" rel="noopener">Open call: submit by Jan 2 →</a>
+    </aside>
+  </div>
 
   <main>
-    <section class="catalog-hero">
-      <p class="shows-eyebrow">Archive &amp; Schedule</p>
-      <h1 class="display-title">Shows</h1>
-      <p class="catalog-lede">Multidisciplinary art gatherings across San Francisco bringing food, dance, oil painting, ceramics, stained glass, robotics, sound, and code under one roof.</p>
-    </section>
-
-    <section class="dark-band catalog-featured" aria-labelledby="upcoming-heading">
-      <div class="container">
-        <p class="shows-eyebrow shows-eyebrow-light">Upcoming · 02</p>
-        <div class="catalog-upcoming-grid">
-          <img class="catalog-poster" src="/images/event/tangibility-poster-600.webp" srcset="/images/event/tangibility-poster-600.webp 600w, /images/event/tangibility-poster-1200.webp 1200w" sizes="(max-width: 980px) 100vw, 360px" width="1122" height="1402" fetchpriority="high" alt="Tangibility poster: has:ART — glass, model, pens, food, music">
-          <div class="catalog-upcoming-info">
-            <h2 id="upcoming-heading" class="section-display">Tangibility</h2>
-            <p class="meta-strong"><time datetime="2027-01-30T12:00:00-08:00">Sat, January 30, 2027 · 12 – 6 PM</time></p>
-            <p class="meta-sub"><a href="https://www.google.com/maps/search/?api=1&amp;query=Jettison%20Creative%2C%2047%20Jeff%20Adachi%20Way%2C%20San%20Francisco%2C%20CA%2094103" target="_blank" rel="noopener">Jettison Creative SF · 47 Jeff Adachi Way, San Francisco, CA 94103</a></p>
-            <p class="body-copy">So much of life happens on a screen. For <em>Tangibility</em>, we ask artists across mediums to show us what &ldquo;tangible&rdquo; means to them.</p>
-            <div class="catalog-actions">
-              <a class="button" href="https://forms.gle/dUrtcHmEQMgiJAtJ8" target="_blank" rel="noopener">Open call: submit by Jan 2 →</a>
-              <a class="text-link-light" href="/#next">Event details</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="catalog-archive" aria-labelledby="past-heading">
       <div class="container">
         <div class="section-bar">
           <div>
             <p class="shows-eyebrow">Past Shows</p>
-            <h2 id="past-heading" class="section-display">Archive</h2>
+            <h1 id="past-heading" class="section-display">Archive</h1>
           </div>
         </div>
 
         <article class="show-entry">
           <a class="show-entry-media" href="/shows/october-2026/">
-            <img src="/images/shows/october-2026/hero-crowd-800.webp" srcset="/images/shows/october-2026/hero-crowd-800.webp 800w, /images/shows/october-2026/hero-crowd-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 48vw" width="1600" height="1068" loading="lazy" alt="Packed crowd gathered at Jettison Creative for the inaugural October 2026 has:ART show">
+            <img src="/images/shows/october-2026/hero-crowd-800.webp" srcset="/images/shows/october-2026/hero-crowd-800.webp 800w, /images/shows/october-2026/hero-crowd-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 48vw" width="1600" height="1068" fetchpriority="high" alt="Packed crowd gathered at Jettison Creative for the inaugural October 2026 has:ART show">
             <span class="show-index-badge">01 · OCT 2026</span>
           </a>
           <div class="show-entry-body">
             <p class="shows-eyebrow">Inaugural Showcase</p>
-            <h3 class="show-entry-title"><a href="/shows/october-2026/">has:ART — October 2026</a></h3>
+            <h2 class="show-entry-title"><a href="/shows/october-2026/">has:ART · October 2026</a></h2>
             <p class="meta-strong"><time datetime="2026-10-08">October 8, 2026</time></p>
             <p class="meta-sub">Jettison Creative SF, SoMa · 47 Jeff Adachi Way, San Francisco · Curated by Matthew Komar</p>
             <p class="body-copy">Our first gathering: a smorgasbord of mediums pushing back on Bay Area tech monoculture—featuring live-coded music, stained glass monitor sculptures, oil paintings, a robotic bartender, ceramic + TouchDesigner projections, Korean-Russian wafer cakes, a wooden tea-tray synthesizer, and crystal craft.</p>
@@ -146,6 +128,17 @@
             <a class="button-dark" href="/shows/october-2026/">View exhibition archive →</a>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="next-show-banner dark-band">
+      <div class="container next-show-banner-inner">
+        <div>
+          <p class="shows-eyebrow shows-eyebrow-light">Up Next</p>
+          <h2 class="section-display">Tangibility · Jan 30, 2027</h2>
+          <p class="meta-sub">Jettison Creative SF · Open call closes January 2, 2027</p>
+        </div>
+        <a class="button" href="https://forms.gle/dUrtcHmEQMgiJAtJ8" target="_blank" rel="noopener">Submit your work →</a>
       </div>
     </section>
   </main>

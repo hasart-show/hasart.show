@@ -22,10 +22,13 @@ body.shows-page {
   cursor: zoom-in;
 }
 
-.shows-page .site-header {
+.shows-page .site-top {
   position: sticky;
   top: 0;
-  z-index: 90;
+  z-index: 100;
+}
+
+.shows-page .site-header {
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
 }
@@ -48,15 +51,6 @@ body.shows-page {
 
 .shows-eyebrow-light {
   color: var(--on-band-muted);
-}
-
-.display-title {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(56px, 8vw, 132px);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
 }
 
 .section-display {
@@ -200,44 +194,6 @@ body.shows-page {
 }
 
 /* Catalog page */
-.catalog-hero {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: clamp(44px, 6vw, 96px) var(--gutter) clamp(36px, 4vw, 64px);
-}
-
-.catalog-lede {
-  margin-top: 18px;
-  max-width: 62ch;
-  color: var(--ink-muted);
-  font-size: 16px;
-}
-
-.catalog-featured {
-  padding: clamp(44px, 5vw, 80px) 0;
-}
-
-.catalog-upcoming-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 72px);
-  align-items: center;
-  margin-top: 20px;
-}
-
-.catalog-poster {
-  border: 2px solid var(--on-band);
-  width: 100%;
-  height: auto;
-}
-
-.catalog-upcoming-info {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  max-width: 60ch;
-}
-
 .meta-strong {
   font-weight: 700;
   font-size: 17px;
@@ -251,20 +207,6 @@ body.shows-page {
 .body-copy {
   font-size: 14.5px;
   line-height: 1.65;
-}
-
-.catalog-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 20px;
-  margin-top: 8px;
-}
-
-.text-link-light {
-  color: var(--on-band);
-  font-size: 14px;
-  font-weight: 500;
 }
 
 .catalog-archive {
@@ -495,7 +437,7 @@ body.shows-page {
 .mono-spread {
   padding: clamp(52px, 6vw, 96px) 0;
   border-bottom: 1px solid var(--rule);
-  scroll-margin-top: 56px;
+  scroll-margin-top: 104px;
 }
 
 .mono-spread.is-dark {
@@ -591,6 +533,10 @@ body.shows-page {
   padding: 48px 0;
 }
 
+.next-show-banner .meta-sub {
+  margin-top: 12px;
+}
+
 .next-show-banner-inner {
   display: flex;
   flex-wrap: wrap;
@@ -653,7 +599,6 @@ body.shows-page {
 }
 
 @media (max-width: 980px) {
-  .catalog-upcoming-grid,
   .show-entry,
   .curatorial-grid,
   .mono-spread-grid {
