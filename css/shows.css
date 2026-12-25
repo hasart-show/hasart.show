@@ -526,11 +526,11 @@ body.shows-page {
 }
 
 .shows-page .next-show-banner {
-  padding: clamp(48px, 5vw, 72px) 0;
+  padding: 28px 0;
 }
 
 .next-show-banner .meta-sub {
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
 .next-show-banner-inner {
