@@ -24,7 +24,25 @@
 - Deadline: January 2, 2027 at 11:59 PM PT (2027-01-02T23:59:00-08:00)
 - Submission form: https://forms.gle/dUrtcHmEQMgiJAtJ8
 
+## Past Show: October 2026 Inaugural Showcase
+
+- Archive page: https://hasart.show/shows/october-2026/
+- Date: October 8, 2026
+- Venue: Jettison Creative SF, 47 Jeff Adachi Way, San Francisco, CA 94103
+- Curated by: Matthew Komar
+- Featured artists & works:
+  - Nes Croft — Auwen Live Coding (live-coded music & DJ performance)
+  - Sophia Qin — Compression, Life counter, Sleeping in the sea, Screen printing experiments (stained glass, monitor installations, screenprint)
+  - Suanna Zhong — The Computer is a Friend, Wreaking Havoc on Tantau Ave, Marco Polo, Running Away from the Memory Diagram, Welcome Home, 双 (pair) (oil painting & digital photography)
+  - Zade "Bosco" Lobo — The Barduino, Tea Tray Synthesizer (interactive robotics & physical hardware)
+  - Nidhi Sinha (Bizarre Kelp) — Spiraling Out (handbuilt ceramic sculpture & TouchDesigner projection)
+  - June Ho Park — Han-Russo Wafer Cakes (culinary art & patisserie)
+  - Becky Button — Tea Tray Synthesizer (interactive sound & tactile hardware)
+  - Tiying Zhao — Dazzo Crystal Space (crystal jewelry & hands-on craft installation)
+
 ## Links
 
 - Website: https://hasart.show/
+- Shows catalog: https://hasart.show/shows/
+- October 2026 archive: https://hasart.show/shows/october-2026/
 - Instagram: https://instagram.com/hasart.show
