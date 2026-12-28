@@ -1,7 +1,6 @@
 /* has:ART Shows Catalog & Exhibition Monograph pages */
 :root {
   --on-band-muted: #bdbdbd;
-  --small: clamp(13px, 0.9vw, 17px); /* same as the homepage .eyebrow */
   --mid: clamp(14px, 1.05vw, 19px); /* captions, rosters, artist links */
 }
 
@@ -84,16 +83,10 @@ body.shows-page {
 }
 
 .artist-links a,
-.back-to-artists a,
 .show-entry-link a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-}
-
-.back-to-artists {
-  margin-top: 12px;
-  font-size: var(--mid);
 }
 
 .show-entry-link {
@@ -127,10 +120,8 @@ body.shows-page {
 
 .work-head {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 16px;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .work-head h4 {
@@ -340,8 +331,6 @@ body.shows-page {
 
 .quote-attrib {
   margin-top: 12px;
-  font-size: var(--small);
-  color: var(--ink-muted);
 }
 
 .artist-index {

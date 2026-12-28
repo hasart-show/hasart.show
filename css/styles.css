@@ -13,10 +13,11 @@
   --reel-gap: 20px;
   --reel-h: clamp(360px, 44vw, 843px);
 
-  --top-h: 90px; /* height of .site-top; js/main.js sets the measured value */
+  --top-h: 116px; /* height of .site-top; js/main.js sets the measured value */
 
   --display: "Italiana", "Didot", "Bodoni 72", Georgia, serif;
   --mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --small: clamp(13px, 0.9vw, 17px);
 }
 
 *,
@@ -89,14 +90,15 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  height: 48px;
+  height: 64px;
   padding: 0 var(--gutter);
   border-bottom: 1px solid var(--rule);
 }
 
 .site-name {
   font-family: var(--display);
-  font-size: 32px;
+  font-size: 44px;
+  line-height: 1;
   letter-spacing: -0.06em;
   color: var(--ink);
   text-decoration: none;
@@ -105,22 +107,18 @@ p {
 .site-nav {
   display: flex;
   gap: 36px;
-  font-size: 15px;
+  font-weight: 500;
 }
 
 .site-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--ink-muted);
+  color: var(--ink);
   text-decoration: none;
 }
 
-.site-nav a[aria-current="page"] {
-  color: var(--ink);
-  font-weight: 700;
-}
-
+.site-nav a[aria-current="page"],
 .site-nav a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -136,7 +134,7 @@ p {
   padding: 10px var(--gutter);
   background: #000;
   color: #fff;
-  font-size: 14px;
+  font-weight: 500;
   text-align: center;
 }
 
@@ -152,11 +150,10 @@ p {
 }
 
 .next-bar strong {
-  font-weight: 700;
+  font-weight: inherit;
 }
 
 .next-bar .next-bar-cta {
-  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -410,7 +407,11 @@ p {
   justify-content: space-between;
   gap: 16px 48px;
   padding: clamp(32px, 3.3vw, 64px) var(--gutter);
-  font-size: clamp(14px, 1vw, 18px);
+  font-size: var(--small);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
 .footer-info {
@@ -427,6 +428,7 @@ p {
 
 .footer-info dt {
   font-weight: 700;
+  color: var(--ink);
 }
 
 .footer-info dd {
@@ -434,7 +436,7 @@ p {
 }
 
 .copyright {
-  color: var(--ink-muted);
+  text-transform: none;
 }
 
 /* Tablet -------------------------------------------------------------- */
@@ -460,7 +462,7 @@ p {
 /* Phone --------------------------------------------------------------- */
 @media (max-width: 560px) {
   .site-name {
-    font-size: 26px;
+    font-size: 34px;
   }
 
   /* One line: show and date left, open call right */
@@ -483,6 +485,7 @@ p {
 
   .site-header {
     gap: 12px;
+    height: 56px;
   }
 
   .site-nav {
@@ -499,8 +502,13 @@ p {
 
 /* Smallest phones: keep the nav and next-show bar inside the screen */
 @media (max-width: 360px) {
+  .site-name {
+    font-size: 29px;
+  }
+
   .site-nav {
     gap: 10px;
+    font-size: 12px;
   }
 
   .next-bar {
