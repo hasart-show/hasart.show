@@ -1,6 +1,27 @@
 (function () {
   'use strict';
 
+  // Publish the sticky header's height so artist links land just below it.
+  var top = document.querySelector('.site-top');
+  if (top) {
+    var setTopHeight = function () {
+      document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px');
+    };
+    setTopHeight();
+    if ('ResizeObserver' in window) new ResizeObserver(setTopHeight).observe(top);
+    else window.addEventListener('resize', setTopHeight);
+  }
+
+  // Publish each photo column's height for its sticky offset in css/shows.css.
+  if ('ResizeObserver' in window) {
+    var mediaObserver = new ResizeObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.style.setProperty('--media-h', entry.target.offsetHeight + 'px');
+      });
+    });
+    document.querySelectorAll('.mono-media').forEach(function (el) { mediaObserver.observe(el); });
+  }
+
   var lightbox = document.getElementById('lightbox');
   if (lightbox && typeof lightbox.showModal === 'function') {
     var lbImg = lightbox.querySelector('img');
@@ -14,7 +35,8 @@
         var largest = srcset ? srcset.split(',').pop().trim().split(/\s+/)[0] : img.currentSrc || img.src;
         lbImg.src = largest;
         lbImg.alt = img.alt;
-        if (lbCap) lbCap.textContent = img.alt;
+        var caption = img.parentNode.querySelector('figcaption');
+        if (lbCap) lbCap.textContent = caption ? caption.textContent : img.alt;
         lightbox.showModal();
       };
       img.addEventListener('click', open);
