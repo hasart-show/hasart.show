@@ -8,7 +8,8 @@
   --band: #1a1a1a;
   --on-band: #ffffff;
 
-  --gutter: clamp(16px, 5vw, 96px);
+  /* Past 1920px the gutter grows, keeping header, content and footer centered at 1728px */
+  --gutter: max(clamp(16px, 5vw, 96px), (100vw - 1728px) / 2);
   --reel-gap: 20px;
   --reel-h: clamp(360px, 44vw, 843px);
 
@@ -462,30 +463,48 @@ p {
     font-size: 26px;
   }
 
+  /* One line: show and date left, open call right */
   .next-bar {
-    font-size: 13px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 6px;
+    font-size: 12px;
+    white-space: nowrap;
   }
 
-  .next-bar-sep {
+  .next-bar-full {
     display: none;
-  }
-
-  .next-bar-date {
-    display: block;
   }
 
   .wordmark {
     font-size: 64px;
   }
 
+  .site-header {
+    gap: 12px;
+  }
+
   .site-nav {
-    gap: 20px;
-    font-size: 15px;
+    gap: 16px;
+    font-size: 13px;
+    white-space: nowrap;
   }
 
   .footer-info,
   .site-footer {
     flex-direction: column;
+  }
+}
+
+/* Smallest phones: keep the nav and next-show bar inside the screen */
+@media (max-width: 360px) {
+  .site-nav {
+    gap: 10px;
+  }
+
+  .next-bar {
+    font-size: 11px;
   }
 }
 
